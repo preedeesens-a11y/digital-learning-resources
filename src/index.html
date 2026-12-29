@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="แดชบอร์ดตัวอย่างสำหรับฝึกวิเคราะห์ข้อมูลยอดขายด้วย HTML, CSS และ JavaScript">
+  <title>Data Dashboard Starter | Sales Analysis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">DD</div>
+    <div class="brand-copy"><strong>DATA DASHBOARD STARTER</strong><span>ชุดฝึกวิเคราะห์ข้อมูลยอดขายสำหรับผู้เริ่มต้น</span></div>
+    <span class="offline-tag">ใช้งานออฟไลน์ได้</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LEARNING PROJECT · DIGITAL BUSINESS TECHNOLOGY</p>
+        <h1>แดชบอร์ดวิเคราะห์ยอดขาย</h1>
+        <p class="hero-text">สำรวจข้อมูลจำลอง กรองข้อมูล เปรียบเทียบผลการขาย และฝึกสรุปข้อมูลเพื่อการตัดสินใจ</p>
+      </div>
+      <div class="hero-actions">
+        <label class="button button-light" for="csvFile">นำเข้าไฟล์ CSV</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+        <button id="resetBtn" class="button button-outline" type="button">คืนค่าข้อมูลตัวอย่าง</button>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="ตัวกรองข้อมูล">
+      <div class="filter-heading"><div><h2>ตัวกรองข้อมูล</h2><p>เลือกเงื่อนไขเพื่อดูผลลัพธ์เฉพาะกลุ่ม</p></div><button id="clearFilters" class="text-button" type="button">ล้างตัวกรอง</button></div>
+      <div class="filter-grid">
+        <label>เดือน<select id="monthFilter"><option value="">ทุกเดือน</option></select></label>
+        <label>สาขา<select id="branchFilter"><option value="">ทุกสาขา</option></select></label>
+        <label>หมวดหมู่<select id="categoryFilter"><option value="">ทุกหมวดหมู่</option></select></label>
+      </div>
+      <p id="dataMessage" class="data-message" role="status">กำลังใช้ข้อมูลตัวอย่าง 36 รายการ</p>
+    </section>
+
+    <section class="kpi-grid" aria-label="ตัวชี้วัดสำคัญ">
+      <article class="kpi-card"><span class="kpi-label">ยอดขายรวม</span><strong id="totalSales">฿0</strong><span class="kpi-note">มูลค่ารวมตามตัวกรอง</span></article>
+      <article class="kpi-card"><span class="kpi-label">จำนวนรายการขาย</span><strong id="orderCount">0</strong><span class="kpi-note">จำนวนธุรกรรม</span></article>
+      <article class="kpi-card"><span class="kpi-label">ยอดขายเฉลี่ย / รายการ</span><strong id="averageOrder">฿0</strong><span class="kpi-note">ยอดขายรวมหารจำนวนรายการ</span></article>
+      <article class="kpi-card"><span class="kpi-label">จำนวนสินค้าที่ขาย</span><strong id="unitsSold">0</strong><span class="kpi-note">รวมจำนวนหน่วยสินค้า</span></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>แนวโน้มยอดขายรายเดือน</h2><p>เปรียบเทียบยอดขายรวมในแต่ละเดือน</p></div><span class="panel-chip">กราฟแท่ง</span></div>
+        <div class="chart-wrap"><canvas id="salesChart" aria-label="กราฟแท่งยอดขายรายเดือน" role="img"></canvas></div>
+        <p id="chartEmpty" class="empty-note" hidden>ไม่มีข้อมูลสำหรับเงื่อนไขที่เลือก</p>
+      </article>
+      <article class="panel insight-panel">
+        <div class="panel-heading"><div><h2>ข้อสังเกตจากข้อมูล</h2><p>ตัวอย่างการอ่านข้อมูลเบื้องต้น</p></div><span class="spark-icon">✦</span></div>
+        <div id="insightText" class="insight-text">กำลังวิเคราะห์ข้อมูล...</div>
+        <div class="learning-tip"><strong>คำถามชวนคิด</strong><p>ยอดขายที่สูงขึ้นเกิดจากจำนวนชิ้นที่ขายได้มากขึ้น หรือเกิดจากสินค้าที่มีราคาสูง?</p></div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-heading table-heading"><div><h2>รายการขาย</h2><p>แสดงข้อมูลตามตัวกรองปัจจุบัน (สูงสุด 100 รายการ)</p></div><button id="exportBtn" class="button button-dark" type="button">ส่งออก CSV</button></div>
+      <div class="table-scroll"><table><thead><tr><th>วันที่</th><th>เลขที่รายการ</th><th>สาขา</th><th>สินค้า</th><th>หมวดหมู่</th><th class="numeric">จำนวน</th><th class="numeric">ราคาต่อหน่วย</th><th class="numeric">ยอดขาย</th></tr></thead><tbody id="salesTable"></tbody></table></div>
+      <p id="tableEmpty" class="empty-note" hidden>ไม่พบรายการขายตามตัวกรอง</p>
+    </section>
+
+    <footer><span>Data Dashboard Starter · ใช้เพื่อการเรียนรู้ด้วยข้อมูลสมมติ</span><span>HTML · CSS · JavaScript · No external libraries</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
